@@ -1,27 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import {
-  FileText,
-  Send,
-  ShieldCheck,
-  Plus,
-  Trash2,
-  CheckCircle2,
-  FileCode,
-  Download,
-  Building2,
-  Smartphone,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { Send } from 'lucide-react';
 
 export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
-  const [activeTx, setActiveTx] = useState(
+  const [manualTx, setManualTx] = useState(null);
+  const activeTx =
+    manualTx ||
     selectedTx ||
-      transactions[0] || {
-        id: 'SMP-849201',
-        name: 'Colrarda Santo',
-        phone: '+506 8888-8888',
-        amount: 15000,
-      }
-  );
+    transactions[0] || {
+      id: 'SMP-849201',
+      name: 'Carlos Alberto Rojas',
+      phone: '+506 8842-1930',
+      amount: 18500,
+    };
 
   const [docType, setDocType] = useState('01'); // 01 Factura, 04 Tiquete, 03 Nota Credito
   const [condicionVenta, setCondicionVenta] = useState('01 Contado');
@@ -36,19 +26,13 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
     {
       consecutivo: '00100001010000001491',
       clave: '5061711260031018492010010000101000000149119482716',
-      cliente: 'Jusan Smitiz',
-      monto: 15000,
+      cliente: 'María José Vargas',
+      monto: 24000,
       tipo: 'Factura Electrónica',
       fecha: 'Hoy, 10:16 AM',
       estado: 'Aceptado por Hacienda',
     },
   ]);
-
-  useEffect(() => {
-    if (selectedTx) {
-      setActiveTx(selectedTx);
-    }
-  }, [selectedTx]);
 
   // Tax calculations based on total SINPE received
   const totalAmount = activeTx?.amount || 15000;
@@ -83,15 +67,18 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <section
+      aria-labelledby="facturacion-heading"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
+    >
       {/* TOP BAR HACIENDA STATUS */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 pr-3 border-r border-slate-200">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+            <h1 id="facturacion-heading" className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
               Simpify Facturación
-            </span>
+            </h1>
           </div>
           <span className="text-xs font-medium text-slate-600">
             Anexo y Estructuras <strong className="text-[#0F172A]">Ministerio de Hacienda v4.4</strong>
@@ -115,11 +102,11 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
           {/* Step 1: Queue of Incoming SINPE Payments */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                1. Seleccioná la transacción SINPE a facturar
-              </h3>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                1. Seleccioná la transacción SINPE Móvil a facturar
+              </h2>
               <span className="text-[11px] text-emerald-700 font-semibold">
-                Sincronizado con Simpify Simpe
+                Sincronizado con Simpify SINPE
               </span>
             </div>
 
@@ -130,7 +117,7 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
                   <button
                     key={tx.id}
                     type="button"
-                    onClick={() => setActiveTx(tx)}
+                    onClick={() => setManualTx(tx)}
                     className={`p-3.5 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer ${
                       isSelected
                         ? 'bg-[#0F172A] text-white border-[#0F172A]'
@@ -175,9 +162,9 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
             className="bg-white rounded-2xl border border-slate-200/90 p-6 space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-[#0F172A]">
+              <h2 className="text-sm font-bold text-[#0F172A]">
                 2. Parámetros del Comprobante Electrónico
-              </h3>
+              </h2>
               <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
                 {[
                   { code: '01', label: 'Factura (01)' },
@@ -327,9 +314,9 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
 
           {/* Ledger of Emitted Documents */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Bitácora de Comprobantes Firmados (Respuesta ATV Hacienda)
-            </h4>
+            </h2>
             <div className="space-y-2">
               {emittedHistory.map((item, idx) => (
                 <div
@@ -369,7 +356,7 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
               <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-600 font-bold block">
                 Vista Previa en Vivo (PDF / XML)
               </span>
-              <h3 className="text-base font-bold text-[#0F172A] mt-0.5">{docTypeLabel}</h3>
+              <h2 className="text-base font-bold text-[#0F172A] mt-0.5">{docTypeLabel}</h2>
               <p className="text-[11px] font-mono text-slate-500 mt-0.5">
                 No. {consecutivo}
               </p>
@@ -462,6 +449,6 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
           </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
 import {
   Check,
-  Sliders,
   ArrowUpRight,
-  Building2,
   Smartphone,
   FileText,
   ShoppingBag,
   Clock,
-  MessageSquare,
   CheckCircle2,
 } from 'lucide-react';
+import { APP_REGISTER_URL } from '../config/appLinks';
 
 export default function PricingROI() {
-  const [selectedModules, setSelectedModules] = useState(['simpe']);
+  const [selectedModules, setSelectedModules] = useState(['sinpe']);
   const [businessScale, setBusinessScale] = useState('emprendimiento');
   const [dailyTx, setDailyTx] = useState(30);
   const [contactData, setContactData] = useState({
@@ -34,18 +32,18 @@ export default function PricingROI() {
   };
 
   const selectFullSuite = () => {
-    setSelectedModules(['simpe', 'facturacion', 'pos']);
+    setSelectedModules(['sinpe', 'facturacion', 'pos']);
   };
 
   const monthlyHoursSaved = Math.round((dailyTx * 1.5 * 30) / 60);
 
   const modulesInfo = [
     {
-      id: 'simpe',
-      name: 'Simpify Simpe',
+      id: 'sinpe',
+      name: 'Simpify SINPE',
       subtitle: 'Centralización de pagos y CRM',
       icon: Smartphone,
-      desc: 'Vinculá únicamente tu número receptor y organizá todas tus transferencias entrantes por cliente, día y mes.',
+      desc: 'Vinculá únicamente tu número receptor y organizá todas tus transferencias entrantes de SINPE Móvil por cliente, día y mes.',
       deliverables: [
         'Registro de línea receptora SINPE Móvil',
         'Panel de métricas diarias y mensuales en vivo',
@@ -340,8 +338,15 @@ export default function PricingROI() {
                 className="w-full py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <span>Solicitar cotización personalizada</span>
-                <ArrowUpRight className="w-4 h-4 text-[#10B981]" />
+                <ArrowUpRight className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
               </button>
+              <a
+                href={APP_REGISTER_URL}
+                className="w-full py-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-50 text-emerald-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
+              >
+                <span>O activá tu prueba gratis de 14 días ahora</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#10B981]" aria-hidden="true" />
+              </a>
             </form>
           )}
         </div>

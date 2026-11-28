@@ -15,9 +15,9 @@ A diferencia de una herramienta aislada, **Simpify** funciona como una marca par
 
 ## 2. Módulos y Productos del Ecosistema
 
-El estado global de las transacciones está conectado en `src/App.jsx`, permitiendo que cualquier pago simulado en **Simpify Simpe** o cobrado en **Simpify POS** esté disponible de inmediato en todo el ecosistema:
+El estado global de las transacciones está conectado en `src/App.jsx`, permitiendo que cualquier pago simulado en **Simpify SINPE** o cobrado en **Simpify POS** esté disponible de inmediato en todo el ecosistema:
 
-### 🟢 Producto 1: Simpify Simpe (`src/pages/SimpifySimpe.jsx`)
+### 🟢 Producto 1: Simpify SINPE (`src/pages/SimpifySinpe.jsx`)
 * **Centralización por Número Único:** El comercio registra únicamente su línea receptora (`+506`) y recibe todas las transferencias organizadas automáticamente.
 * **Libro Mayor en Vivo y Filtros Bancarios:** Filtrado rápido por entidad emisora (*BAC Credomatic, Banco Nacional, Banco de Costa Rica, Promerica*) y buscador por teléfono, cliente o referencia.
 * **Inspector Lateral Antifraude:** Vista detallada de cada transacción con validación de autenticidad, latencia en milisegundos y visualización del mensaje bancario original conciliado.
@@ -25,7 +25,7 @@ El estado global de las transacciones está conectado en `src/App.jsx`, permitie
 * **Exportación Contable Real:** Generación y descarga inmediata de cierres en formato `.CSV` / Excel.
 
 ### 🔵 Producto 2: Simpify Facturación (`src/pages/SimpifyFacturacion.jsx`)
-* **Conversión SINPE a Factura en 1 Clic:** Selecciona cualquier pago recibido en Simpify Simpe y autocompleta los datos del receptor y el monto para emitir el comprobante oficial.
+* **Conversión SINPE a Factura en 1 Clic:** Selecciona cualquier pago recibido en Simpify SINPE y autocompleta los datos del receptor y el monto para emitir el comprobante oficial.
 * **Cumplimiento Ministerio de Hacienda CR (Anexo v4.4):** Soporte para *Factura Electrónica (01)*, *Tiquete Electrónico (04)* y *Nota de Crédito (03)*.
 * **Motor de Impuestos y CABYS:** Selector rápido de tarifas de IVA (*13%, 4%, 2% y 0% Exento*) con desglose automático de subtotal neto e impuesto.
 * **Representación Gráfica en Vivo:** Previsualización instantánea del documento con **Clave Numérica de 50 dígitos**, número consecutivo oficial y código QR de verificación.
@@ -67,7 +67,7 @@ simpify-web/
 │   │   └── Navbar.jsx             # Barra de navegación sticky + componente SimpifyLogo
 │   ├── pages/
 │   │   ├── EcosystemHome.jsx      # Landing principal del ecosistema y mockup interactivo
-│   │   ├── SimpifySimpe.jsx       # Plataforma de conciliación SINPE, CRM e inspector
+│   │   ├── SimpifySinpe.jsx       # Plataforma de conciliación SINPE Móvil, CRM e inspector
 │   │   ├── SimpifyFacturacion.jsx # Estación de Facturación Electrónica Hacienda v4.4
 │   │   ├── SimpifyPOS.jsx         # Terminal de Punto de Venta e impresión térmica 80mm
 │   │   └── PricingROI.jsx         # Configurador de módulos B2B y calculadora de ahorro

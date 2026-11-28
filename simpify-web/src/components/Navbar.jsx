@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { APP_LOGIN_URL, APP_REGISTER_URL } from '../config/appLinks';
 
 export const SimpifyLogo = ({ size = 32 }) => (
-  <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
     <path
       d="M26 6C15.5 6 10 12.5 10 21C10 24.5 11.2 27.2 13.5 29L22.5 24.5C23.5 24 24 23 24 21.5V18.5C24 17.2 25 16.2 26.5 16H36C37.5 13 38 9.5 38 6H26Z"
       fill="#10B981"
@@ -19,7 +27,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
   const navItems = [
     { id: 'home', label: 'Inicio' },
-    { id: 'simpe', label: 'Simpify Simpe' },
+    { id: 'sinpe', label: 'Simpify SINPE' },
     { id: 'facturacion', label: 'Facturación' },
     { id: 'pos', label: 'Punto de Venta' },
     { id: 'precios', label: 'Planes a Medida' },
@@ -28,7 +36,9 @@ export default function Navbar({ activeTab, setActiveTab }) {
   const handleSelect = (id) => {
     setActiveTab(id);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -36,7 +46,9 @@ export default function Navbar({ activeTab, setActiveTab }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo */}
         <button
+          type="button"
           onClick={() => handleSelect('home')}
+          aria-label="Ir al inicio de Simpify"
           className="flex items-center gap-2.5 focus:outline-none cursor-pointer"
         >
           <SimpifyLogo size={34} />
@@ -45,13 +57,15 @@ export default function Navbar({ activeTab, setActiveTab }) {
           </span>
         </button>
 
-        {/* Clean Minimalist Center Links (Like Reference Image) */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Clean Minimalist Center Links */}
+        <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-8">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleSelect(item.id)}
                 className={`text-sm transition-colors cursor-pointer relative py-1 ${
                   isActive
@@ -68,33 +82,51 @@ export default function Navbar({ activeTab, setActiveTab }) {
           })}
         </nav>
 
-        {/* Subtle Outlined CTA Button (Matching Reference Top-Right "Comenzar") */}
+        {/* Platform Auth & Trial CTAs */}
         <div className="hidden md:flex items-center gap-3">
-          <button
-            onClick={() => handleSelect('precios')}
-            className="px-5 py-2 rounded-xl border border-slate-300 bg-white hover:border-[#0F172A] text-[#0F172A] font-semibold text-sm transition-all cursor-pointer"
+          <a
+            href={APP_LOGIN_URL}
+            className="px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-[#0F172A] transition-colors"
           >
-            Comenzar
-          </button>
+            Iniciar sesión
+          </a>
+          <a
+            href={APP_REGISTER_URL}
+            className="px-5 py-2 rounded-xl border border-slate-300 bg-white hover:border-[#0F172A] text-[#0F172A] font-semibold text-sm transition-all"
+          >
+            Prueba gratis
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+          aria-expanded={mobileMenuOpen}
           className="md:hidden p-2 rounded-lg bg-white border border-slate-200 text-slate-700"
         >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileMenuOpen ? (
+            <X className="w-5 h-5" aria-hidden="true" />
+          ) : (
+            <Menu className="w-5 h-5" aria-hidden="true" />
+          )}
         </button>
       </div>
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1">
+        <nav
+          aria-label="Navegación móvil"
+          className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1"
+        >
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleSelect(item.id)}
                 className={`w-full text-left px-4 py-3 rounded-xl text-sm ${
                   isActive
@@ -106,7 +138,21 @@ export default function Navbar({ activeTab, setActiveTab }) {
               </button>
             );
           })}
-        </div>
+          <div className="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2">
+            <a
+              href={APP_LOGIN_URL}
+              className="w-full text-center px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-[#0F172A]"
+            >
+              Iniciar sesión
+            </a>
+            <a
+              href={APP_REGISTER_URL}
+              className="w-full text-center px-4 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-semibold"
+            >
+              Comenzar prueba gratis
+            </a>
+          </div>
+        </nav>
       )}
     </header>
   );

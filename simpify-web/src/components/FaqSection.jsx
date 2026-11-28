@@ -1,0 +1,118 @@
+import React, { useState } from 'react';
+import { ChevronDown, ArrowUpRight } from 'lucide-react';
+import { SIMPIFY_FAQS } from '../data/faqs';
+import { APP_REGISTER_URL, APP_LOGIN_URL } from '../config/appLinks';
+
+export default function FaqSection() {
+  const [openId, setOpenId] = useState(SIMPIFY_FAQS[0].id);
+
+  const toggleItem = (id) => {
+    setOpenId((current) => (current === id ? null : id));
+  };
+
+  return (
+    <section
+      id="preguntas-frecuentes"
+      aria-labelledby="faq-heading"
+      className="bg-[#F8FAFC] border-t border-slate-200/70 py-20"
+    >
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600 mb-2">
+            Preguntas Frecuentes
+          </p>
+          <h2 id="faq-heading" className="text-3xl font-bold text-[#0F172A]">
+            Todo sobre Hacienda v4.4, SINPE Móvil y POS en Costa Rica
+          </h2>
+          <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+            Resolvemos las dudas más comunes de emprendedores, PYMEs y despachos contables antes de activar su cuenta en Simpify.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {SIMPIFY_FAQS.map((faq) => {
+            const isOpen = openId === faq.id;
+            const panelId = `faq-panel-${faq.id}`;
+            const buttonId = `faq-button-${faq.id}`;
+
+            return (
+              <div
+                key={faq.id}
+                className={`rounded-2xl border bg-white transition-colors ${
+                  isOpen
+                    ? 'border-[#0F172A]/20 shadow-[0_6px_24px_rgb(15,23,42,0.04)]'
+                    : 'border-slate-200/80 hover:border-slate-300'
+                }`}
+              >
+                <h3>
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleItem(faq.id)}
+                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-2xl"
+                  >
+                    <span className="text-sm sm:text-base font-semibold text-[#0F172A] leading-snug">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#10B981]' : ''
+                      }`}
+                    />
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className={`grid transition-all duration-200 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom CTA Strip */}
+        <div className="mt-12 p-7 sm:p-8 rounded-2xl bg-[#0F172A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981]">
+              Empezá hoy sin compromiso
+            </p>
+            <h3 className="text-xl font-bold text-white">
+              Activá tu prueba gratis de 14 días en Simpify
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300">
+              Conciliación SINPE Móvil, Facturación Electrónica v4.4 y reportes D-104/D-151 listos en minutos.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={APP_REGISTER_URL}
+              className="px-6 py-3 rounded-full bg-[#10B981] hover:bg-emerald-500 text-[#0F172A] font-bold text-sm inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>Prueba gratis</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href={APP_LOGIN_URL}
+              className="px-5 py-3 rounded-full border border-slate-700 hover:border-slate-500 text-slate-200 hover:text-white font-medium text-sm transition-colors"
+            >
+              Iniciar sesión
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

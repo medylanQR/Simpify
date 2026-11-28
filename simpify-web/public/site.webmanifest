@@ -1,0 +1,30 @@
+{
+  "name": "Simpify — Facturación Electrónica, SINPE Móvil y POS",
+  "short_name": "Simpify",
+  "description": "Plataforma financiera en Costa Rica para conciliación de SINPE Móvil, Facturación Electrónica Hacienda v4.4 y Punto de Venta POS.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#10B981",
+  "lang": "es-CR",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

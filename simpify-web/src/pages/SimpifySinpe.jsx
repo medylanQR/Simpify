@@ -7,21 +7,15 @@ import {
   Search,
   ShieldCheck,
   FileText,
-  Filter,
-  ArrowUpRight,
   Clock,
   Check,
   Copy,
-  RefreshCw,
   Lock,
-  Zap,
-  SlidersHorizontal,
-  Building2,
 } from 'lucide-react';
 
 const BANK_OPTIONS = ['Todos', 'BAC Credomatic', 'Banco Nacional', 'Banco de Costa Rica', 'Promerica'];
 
-export default function SimpifySimpe({ transactions = [], onAddTransaction, onGoToInvoice }) {
+export default function SimpifySinpe({ transactions = [], onAddTransaction, onGoToInvoice }) {
   const [subView, setSubView] = useState('monitor'); // 'monitor' | 'crm' | 'reglas'
   const [selectedLine, setSelectedLine] = useState('+506 8888-9999 • Caja Principal');
   const [bankFilter, setBankFilter] = useState('Todos');
@@ -38,7 +32,7 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
       bank: tx.bank || banks[idx % banks.length],
       authCode: tx.authCode || `9904${8100 + idx * 17}`,
       channel: tx.channel || (idx % 2 === 0 ? 'SMS Bancario + Webhook' : 'Notificación Push App'),
-      latency: tx.latency || `${140 + (idx * 23) % 90} ms`,
+      latency: tx.latency || `${140 + ((idx * 23) % 90)} ms`,
       concept: tx.concept || (idx % 2 === 0 ? 'Pago pedido mostrador' : 'Cancelación factura'),
     };
   });
@@ -73,10 +67,10 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
         concept: 'Abono cuenta mensual',
       },
       {
-        name: 'Colrarda Santo',
-        phone: '+506 8888-8888',
-        initials: 'CS',
-        amount: 15000,
+        name: 'Carlos Alberto Rojas',
+        phone: '+506 8842-1930',
+        initials: 'CR',
+        amount: 18500,
         bank: 'Promerica',
         concept: 'Servicio técnico',
       },
@@ -153,21 +147,25 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
   const totalVolume = enrichedTransactions.reduce((sum, t) => sum + t.amount, 0);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <section
+      aria-labelledby="sinpe-heading"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
+    >
       {/* WORKSPACE TOP COMMAND BAR */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_2px_10px_rgb(15,23,42,0.03)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2.5 pr-3 border-r border-slate-200">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
-              Simpify Simpe
-            </span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+            <h1 id="sinpe-heading" className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+              Simpify SINPE
+            </h1>
           </div>
 
           {/* Line Selector */}
           <div className="flex items-center gap-2 bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-1.5">
-            <Smartphone className="w-3.5 h-3.5 text-emerald-600" />
+            <Smartphone className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
             <select
+              aria-label="Seleccionar línea receptora SINPE Móvil"
               value={selectedLine}
               onChange={(e) => setSelectedLine(e.target.value)}
               className="bg-transparent text-xs font-semibold text-[#0F172A] font-mono focus:outline-none cursor-pointer"
@@ -193,6 +191,7 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
             ].map((tab) => (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => setSubView(tab.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   subView === tab.id
@@ -209,18 +208,20 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
         {/* Action Buttons */}
         <div className="flex items-center gap-2.5">
           <button
+            type="button"
             onClick={handleExportCSV}
             className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#0F172A] text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-slate-500" />
+            <Download className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
             <span>Exportar CSV</span>
           </button>
 
           <button
+            type="button"
             onClick={handleSimulatePayment}
             className="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
           >
-            <Plus className="w-3.5 h-3.5 text-[#10B981]" />
+            <Plus className="w-3.5 h-3.5 text-[#10B981]" aria-hidden="true" />
             <span>Simular Entrada SINPE</span>
           </button>
         </div>
@@ -246,7 +247,7 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
         <div className="p-5">
           <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
             <span>Transacciones Verificadas</span>
-            <ShieldCheck className="w-4 h-4 text-[#10B981]" />
+            <ShieldCheck className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-[#0F172A] font-mono tabular-nums mt-1.5">
             {enrichedTransactions.length}
@@ -259,7 +260,7 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
         <div className="p-5">
           <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
             <span>Tasa de Recompra (CRM)</span>
-            <Users className="w-4 h-4 text-slate-400" />
+            <Users className="w-4 h-4 text-slate-400" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-[#0F172A] font-mono tabular-nums mt-1.5">
             {customerList.length} números
@@ -272,7 +273,7 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
         <div className="p-5">
           <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
             <span>Ticket Promedio SINPE</span>
-            <Clock className="w-4 h-4 text-slate-400" />
+            <Clock className="w-4 h-4 text-slate-400" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-[#0F172A] font-mono tabular-nums mt-1.5">
             ₡
@@ -295,15 +296,16 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
             <div className="bg-white rounded-2xl border border-slate-200/90 p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F172A]">
+                  <h2 className="text-sm font-bold text-[#0F172A]">
                     Flujo de Liquidez SINPE Móvil ({chartPeriod === 'diario' ? 'Últimos 7 días' : 'Histórico Semestral'})
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Comparativa de ingresos reales confirmados vs período anterior
                   </p>
                 </div>
                 <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start">
                   <button
+                    type="button"
                     onClick={() => setChartPeriod('diario')}
                     className={`px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer ${
                       chartPeriod === 'diario' ? 'bg-white text-[#0F172A] shadow-2xs' : 'text-slate-600'
@@ -312,6 +314,7 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
                     Diario
                   </button>
                   <button
+                    type="button"
                     onClick={() => setChartPeriod('mensual')}
                     className={`px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer ${
                       chartPeriod === 'mensual' ? 'bg-white text-[#0F172A] shadow-2xs' : 'text-slate-600'
@@ -322,7 +325,7 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
                 </div>
               </div>
 
-              {/* Custom SVG Area + Bar Hybrid Chart */}
+              {/* Custom Bar Chart */}
               <div className="pt-6">
                 <div className="grid grid-cols-7 gap-3 items-end h-40 px-2">
                   {(chartPeriod === 'diario'
@@ -384,6 +387,7 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
                   {BANK_OPTIONS.map((bank) => (
                     <button
                       key={bank}
+                      type="button"
                       onClick={() => setBankFilter(bank)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                         bankFilter === bank
@@ -397,9 +401,13 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
                 </div>
 
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                  <Search
+                    className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"
+                    aria-hidden="true"
+                  />
                   <input
                     type="text"
+                    aria-label="Buscar cliente, teléfono o referencia SINPE"
                     placeholder="Buscar cliente, teléfono o ref..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -462,13 +470,14 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
                           </td>
                           <td className="py-3.5 px-4 text-right">
                             <button
+                              type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 if (onGoToInvoice) onGoToInvoice(tx);
                               }}
                               className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:border-[#0F172A] text-[#0F172A] font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                             >
-                              <FileText className="w-3 h-3 text-emerald-600" />
+                              <FileText className="w-3 h-3 text-emerald-600" aria-hidden="true" />
                               <span>Facturar</span>
                             </button>
                           </td>
@@ -482,18 +491,18 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
           </div>
 
           {/* Right 4 Columns: Live Transaction & Anti-Fraud Inspector */}
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 p-6 sticky top-28 space-y-5">
+          <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 p-6 sticky top-28 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-600 font-semibold block">
                   Inspector de Comprobante
                 </span>
-                <h3 className="text-base font-bold text-[#0F172A] mt-0.5">
+                <h2 className="text-base font-bold text-[#0F172A] mt-0.5">
                   {activeTx?.id}
-                </h3>
+                </h2>
               </div>
               <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" aria-hidden="true" />
                 Auténtico
               </span>
             </div>
@@ -526,14 +535,16 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Comprobante Bancario:</span>
                 <button
+                  type="button"
+                  aria-label="Copiar número de comprobante bancario"
                   onClick={() => handleCopyRef(activeTx?.authCode)}
                   className="font-mono font-semibold text-[#0F172A] bg-slate-100 px-2 py-0.5 rounded inline-flex items-center gap-1 cursor-pointer hover:bg-slate-200"
                 >
                   <span>#{activeTx?.authCode}</span>
                   {copiedId ? (
-                    <Check className="w-3 h-3 text-emerald-600" />
+                    <Check className="w-3 h-3 text-emerald-600" aria-hidden="true" />
                   ) : (
-                    <Copy className="w-3 h-3 text-slate-400" />
+                    <Copy className="w-3 h-3 text-slate-400" aria-hidden="true" />
                   )}
                 </button>
               </div>
@@ -563,14 +574,15 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
 
             {onGoToInvoice && (
               <button
+                type="button"
                 onClick={() => onGoToInvoice(activeTx)}
                 className="w-full py-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <FileText className="w-4 h-4 text-[#10B981]" />
+                <FileText className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
                 <span>Emitir Factura Electrónica de este Pago</span>
               </button>
             )}
-          </div>
+          </aside>
         </div>
       )}
 
@@ -579,9 +591,9 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
         <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
           <div className="p-6 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-base font-bold text-[#0F172A]">
+              <h2 className="text-base font-bold text-[#0F172A]">
                 Directorio Automático de Clientes (Segmentación RFM por Teléfono)
-              </h3>
+              </h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Simpify agrupa cada pago según el número telefónico del comprador sin que tengas que pedirle sus datos.
               </p>
@@ -652,32 +664,32 @@ export default function SimpifySimpe({ transactions = [], onAddTransaction, onGo
             {
               title: 'Modo Cajero Ciego (Solo Consulta)',
               status: 'Activo',
-              desc: 'Tus empleados en mostrador pueden verificar si un pago SINPE de ₡15,000 ya ingresó, sin ver el saldo total de tu cuenta bancaria ni tus movimientos privados.',
+              desc: 'Tus empleados en mostrador pueden verificar si un pago SINPE Móvil de ₡18,500 ya ingresó, sin ver el saldo total de tu cuenta bancaria ni tus movimientos privados.',
             },
           ].map((rule, idx) => (
-            <div
+            <article
               key={idx}
               className="bg-white p-6 rounded-2xl border border-slate-200/90 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="w-9 h-9 rounded-xl bg-[#0F172A] text-[#10B981] flex items-center justify-center">
-                    <Lock className="w-4 h-4" />
+                    <Lock className="w-4 h-4" aria-hidden="true" />
                   </span>
                   <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
                     ● {rule.status}
                   </span>
                 </div>
-                <h4 className="text-base font-bold text-[#0F172A]">{rule.title}</h4>
+                <h2 className="text-base font-bold text-[#0F172A]">{rule.title}</h2>
                 <p className="text-xs text-slate-600 leading-relaxed">{rule.desc}</p>
               </div>
               <div className="pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-400">
                 Política de seguridad v2.4 aplicada
               </div>
-            </div>
+            </article>
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }

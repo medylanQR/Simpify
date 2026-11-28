@@ -1,13 +1,221 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simpify</title>
+
+    <!-- Primary SEO Metadata -->
+    <title>Simpify | Facturación v4.4, SINPE Móvil y POS en Costa Rica</title>
+    <meta
+      name="description"
+      content="Facturación Electrónica Hacienda v4.4, conciliación SINPE Móvil, POS y reportes D-104/D-151 para PYMEs y contadores en Costa Rica. Probá 14 días gratis."
+    />
+    <link rel="canonical" href="https://www.simpify.cr/" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Costa Rica Geo & Branding -->
+    <meta name="geo.region" content="CR" />
+    <meta name="geo.placename" content="San José, Costa Rica" />
+    <meta name="theme-color" content="#10B981" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:site_name" content="Simpify" />
+    <meta
+      property="og:title"
+      content="Simpify | Facturación Electrónica v4.4, SINPE Móvil y POS en Costa Rica"
+    />
+    <meta
+      property="og:description"
+      content="Facturación Electrónica Hacienda v4.4, conciliación SINPE Móvil, POS y reportes D-104/D-151 para PYMEs y contadores en Costa Rica. Probá 14 días gratis."
+    />
+    <meta property="og:url" content="https://www.simpify.cr/" />
+    <meta property="og:image" content="https://www.simpify.cr/og-image.png" />
+    <meta property="og:image:secure_url" content="https://www.simpify.cr/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Simpify: Control de SINPE Móvil, Facturación Electrónica Hacienda v4.4 y Punto de Venta POS en Costa Rica"
+    />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Simpify | Facturación Electrónica v4.4, SINPE Móvil y POS en Costa Rica"
+    />
+    <meta
+      name="twitter:description"
+      content="Facturación Electrónica Hacienda v4.4, conciliación SINPE Móvil, POS y reportes D-104/D-151 para PYMEs y contadores en Costa Rica. Probá 14 días gratis."
+    />
+    <meta name="twitter:image" content="https://www.simpify.cr/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Simpify: Control de SINPE Móvil, Facturación Electrónica Hacienda v4.4 y Punto de Venta POS en Costa Rica"
+    />
+
+    <!-- Favicons & Web App Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts with preconnect for faster FCP/LCP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Organization -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Simpify",
+        "url": "https://www.simpify.cr",
+        "logo": "https://www.simpify.cr/icon-512.png",
+        "description": "Plataforma financiera B2B en Costa Rica para conciliación automática de SINPE Móvil, Facturación Electrónica Ministerio de Hacienda v4.4, Punto de Venta POS y reportes para contadores.",
+        "areaServed": "CR",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "San José",
+          "addressCountry": "CR"
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "soporte@simpify.cr",
+            "areaServed": "CR",
+            "availableLanguage": ["es-CR", "es"]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Structured Data: WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Simpify",
+        "url": "https://www.simpify.cr",
+        "inLanguage": "es-CR",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Simpify",
+          "url": "https://www.simpify.cr"
+        }
+      }
+    </script>
+
+    <!-- Structured Data: SoftwareApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Simpify",
+        "url": "https://www.simpify.cr",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Windows, Android, iOS",
+        "areaServed": "CR",
+        "inLanguage": "es-CR",
+        "description": "Software en la nube para PYMEs y contadores en Costa Rica con módulos de Facturación Electrónica Hacienda v4.4, Recibo Electrónico de Pago (REP), Conciliación de SINPE Móvil, Punto de Venta POS y Suite para Contadores con reportes D-104 y D-151.",
+        "featureList": [
+          "Facturación Electrónica Ministerio de Hacienda v4.4",
+          "Recibo Electrónico de Pago (REP) para ventas a crédito",
+          "Conciliación automática de pagos por SINPE Móvil y control antifraude",
+          "Punto de Venta (POS) con operación offline e impresión térmica 80mm",
+          "Suite multi-empresa para contadores con reportes D-104 y D-151"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "name": "Prueba gratuita de 14 días",
+          "price": "0",
+          "priceCurrency": "CRC",
+          "availability": "https://schema.org/InStock",
+          "url": "https://app.simpify.cr/registro",
+          "description": "Prueba gratis por 14 días sin compromiso con acceso a Facturación Electrónica v4.4, conciliación SINPE Móvil y POS."
+        }
+      }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Simpify cumple con la Facturación Electrónica v4.4 del Ministerio de Hacienda en Costa Rica?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Simpify emite Factura Electrónica, Tiquete Electrónico, Nota de Crédito, Nota de Débito y Factura de Compra 100% alineados con las estructuras y validaciones v4.4 de la Dirección General de Tributación (Hacienda), incluyendo catálogo CABYS actualizado, tarifas de IVA diferenciadas y firma criptográfica .p12."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo maneja Simpify el Recibo Electrónico de Pago (REP) para ventas a crédito?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cuando emitís facturas a crédito en Costa Rica, Simpify genera y envía automáticamente el Recibo Electrónico de Pago (REP) conforme a la normativa v4.4 al registrar cada abono parcial o cancelación total, vinculando la referencia del pago por SINPE Móvil, transferencia o efectivo con la factura original."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona la prueba gratis de 14 días de Simpify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Podés crear tu cuenta en minutos desde app.simpify.cr/registro y probar la plataforma sin compromiso durante 14 días. Incluye conciliación de pagos por SINPE Móvil, emisión de comprobantes electrónicos v4.4, acceso al Punto de Venta (POS) y soporte de nuestro equipo en Costa Rica para configurar tu llave criptográfica."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo concilia Simpify los pagos de SINPE Móvil y evita comprobantes falsos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Al vincular tu línea receptora de SINPE Móvil, Simpify valida cada ingreso directamente contra la confirmación bancaria oficial (BAC Credomatic, Banco Nacional, BCR, Promerica y más), bloqueando capturas de pantalla editadas y referencias duplicadas. Además, tus cajeros pueden confirmar cobros en modo consulta sin ver tus saldos bancarios."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Ofrece acceso multi-empresa para contadores y reportes listos para D-104 y D-151?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Nuestra suite para contadores permite administrar múltiples cédulas físicas y jurídicas desde un solo panel, descargar paquetes completos de XML/PDF emitidos y recibidos, y exportar reportes contables consolidados listos para preparar las declaraciones D-104 (IVA) y D-151 sin digitación manual."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo migrar mis consecutivos y catálogo desde otro facturador electrónico?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Al configurar tu cuenta en Simpify podés indicar el último número consecutivo utilizado por sucursal y terminal para continuar la numeración oficial ante Hacienda sin saltos ni rechazos. También podés importar tu catálogo de productos, códigos CABYS y lista de clientes mediante Excel o CSV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El Punto de Venta (POS) de Simpify sigue operando si se cae el internet en el local?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Simpify POS cuenta con modo de contingencia local que permite seguir facturando, registrando ventas y emitiendo tiquetes térmicos de 80mm o 58mm aunque se interrumpa la conexión. Apenas regresa el internet, el sistema sincroniza automáticamente las ventas y transmite los comprobantes pendientes al Ministerio de Hacienda."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

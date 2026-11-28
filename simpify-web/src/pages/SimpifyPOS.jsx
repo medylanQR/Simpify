@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ShoppingBag,
   Plus,
   Minus,
   Trash2,
@@ -88,15 +87,18 @@ export default function SimpifyPOS({ onAddTransaction }) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <section
+      aria-labelledby="pos-heading"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
+    >
       {/* POS HARDWARE & TERMINAL STATUS BAR */}
       <div className="bg-[#0F172A] text-white rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2 pr-4 border-r border-slate-800">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-            <span className="text-xs font-bold uppercase tracking-wider">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+            <h1 id="pos-heading" className="text-xs font-bold uppercase tracking-wider">
               Simpify POS — Terminal #01
-            </span>
+            </h1>
           </div>
           <span className="text-xs text-slate-300">
             Modo: <strong className="text-white">Verificación de Cajero (Sin acceso bancario)</strong>
@@ -136,9 +138,10 @@ export default function SimpifyPOS({ onAddTransaction }) {
             </div>
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" aria-hidden="true" />
               <input
                 type="text"
+                aria-label="Buscar producto o SKU"
                 placeholder="Buscar producto o SKU..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -236,18 +239,20 @@ export default function SimpifyPOS({ onAddTransaction }) {
                     <div className="flex items-center gap-1.5 bg-slate-100 rounded-lg px-1.5 py-0.5">
                       <button
                         type="button"
+                        aria-label={`Disminuir cantidad de ${c.name}`}
                         onClick={() => updateQty(c, -1)}
                         className="p-1 text-slate-600 hover:text-[#0F172A] cursor-pointer"
                       >
-                        <Minus className="w-3 h-3" />
+                        <Minus className="w-3 h-3" aria-hidden="true" />
                       </button>
                       <span className="font-mono font-bold text-xs w-4 text-center">{c.qty}</span>
                       <button
                         type="button"
+                        aria-label={`Aumentar cantidad de ${c.name}`}
                         onClick={() => updateQty(c, 1)}
                         className="p-1 text-slate-600 hover:text-[#0F172A] cursor-pointer"
                       >
-                        <Plus className="w-3 h-3" />
+                        <Plus className="w-3 h-3" aria-hidden="true" />
                       </button>
                     </div>
                     <span className="font-mono font-bold text-[#0F172A] w-20 text-right tabular-nums">
@@ -407,8 +412,8 @@ export default function SimpifyPOS({ onAddTransaction }) {
           {lastOrder && (
             <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-950">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
-                Orden <strong>{lastOrder.id}</strong> sincronizada con Simpify Simpe.
+                <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
+                Orden <strong>{lastOrder.id}</strong> sincronizada con Simpify SINPE.
               </span>
               <span className="font-mono font-bold">
                 ₡{lastOrder.amount.toLocaleString('es-CR')}
@@ -417,6 +422,6 @@ export default function SimpifyPOS({ onAddTransaction }) {
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
