@@ -81,10 +81,10 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
             </h1>
           </div>
           <span className="text-xs font-medium text-slate-600">
-            Anexo y Estructuras <strong className="text-[#0F172A]">Ministerio de Hacienda v4.4</strong>
+            Cumplimiento vigente con el <strong className="text-[#0F172A]">Ministerio de Hacienda</strong>
           </span>
           <span className="px-2.5 py-1 rounded-md bg-slate-100 text-[#0F172A] font-mono text-[11px] font-semibold">
-            Certificado Criptográfico: Activo (.p12)
+            Llave de Hacienda: Activa
           </span>
         </div>
 
@@ -103,10 +103,10 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                1. Seleccioná la transacción SINPE Móvil a facturar
+                1. Seleccione la operación a facturar
               </h2>
               <span className="text-[11px] text-emerald-700 font-semibold">
-                Sincronizado con Simpify SINPE
+                Conectado con Simpify Facturación
               </span>
             </div>
 
@@ -246,7 +246,7 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
 
               <div>
                 <label className="text-[11px] font-semibold text-slate-500 block mb-1">
-                  Correo para envío de XML y PDF
+                  Correo para envío del comprobante
                 </label>
                 <input
                   type="email"
@@ -307,15 +307,15 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
               type="submit"
               className="w-full py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
             >
-              <Send className="w-4 h-4 text-[#10B981]" />
-              <span>Firmar XML y Emitir {docTypeLabel} ante Hacienda</span>
+              <Send className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+              <span>Emitir {docTypeLabel} ante Hacienda</span>
             </button>
           </form>
 
           {/* Ledger of Emitted Documents */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 space-y-3">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Bitácora de Comprobantes Firmados (Respuesta ATV Hacienda)
+              Bitácora de Comprobantes Emitidos (Confirmación de Hacienda)
             </h2>
             <div className="space-y-2">
               {emittedHistory.map((item, idx) => (
@@ -354,7 +354,7 @@ export default function SimpifyFacturacion({ transactions = [], selectedTx }) {
           <div className="flex items-start justify-between border-b border-slate-200 pb-4">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-600 font-bold block">
-                Vista Previa en Vivo (PDF / XML)
+                Vista Previa del Comprobante
               </span>
               <h2 className="text-base font-bold text-[#0F172A] mt-0.5">{docTypeLabel}</h2>
               <p className="text-[11px] font-mono text-slate-500 mt-0.5">

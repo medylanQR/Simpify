@@ -1,50 +1,51 @@
 export const SIMPIFY_FAQS = [
   {
-    id: 'hacienda-v44',
+    id: 'cumplimiento-hacienda',
     question:
-      '¿Simpify cumple con la Facturación Electrónica v4.4 del Ministerio de Hacienda en Costa Rica?',
+      '¿Simpify cumple con toda la normativa vigente del Ministerio de Hacienda en Costa Rica?',
     answer:
-      'Sí. Simpify emite Factura Electrónica, Tiquete Electrónico, Nota de Crédito, Nota de Débito y Factura de Compra 100% alineados con las estructuras y validaciones v4.4 de la Dirección General de Tributación (Hacienda), incluyendo catálogo CABYS actualizado, tarifas de IVA diferenciadas y firma criptográfica .p12.',
+      'Sí. Simpify mantiene sus comprobantes siempre al día con las disposiciones vigentes del Ministerio de Hacienda, con actualizaciones normativas incluidas sin recargos sorpresa. Permite emitir Factura Electrónica, Tiquete Electrónico, Nota de Crédito, Nota de Débito, Factura de Compra y Recibo Electrónico de Pago con catálogo CABYS actualizado.',
   },
   {
-    id: 'rep-credito',
+    id: 'multi-empresa-sucursales',
     question:
-      '¿Cómo maneja Simpify el Recibo Electrónico de Pago (REP) para ventas a crédito?',
+      '¿Podemos administrar varias razones sociales, sucursales y roles de usuario desde una misma cuenta?',
     answer:
-      'Cuando emitís facturas a crédito en Costa Rica, Simpify genera y envía automáticamente el Recibo Electrónico de Pago (REP) conforme a la normativa v4.4 al registrar cada abono parcial o cancelación total, vinculando la referencia del pago por SINPE Móvil, transferencia o efectivo con la factura original.',
+      'Sí. Puede operar múltiples cédulas jurídicas, sucursales y equipos en días, no en meses. La plataforma permite asignar permisos por rol (gerencia, facturación, cajas o contabilidad externa) con trazabilidad completa y acceso ágil tanto en escritorio como en celular.',
   },
   {
-    id: 'prueba-gratis',
-    question: '¿Cómo funciona la prueba gratis de 14 días de Simpify?',
+    id: 'gastos-reportes-contables',
+    question:
+      '¿Cómo funciona el buzón automático de gastos de proveedores y los reportes D-104 y D-151?',
     answer:
-      'Podés crear tu cuenta en minutos desde app.simpify.cr/registro y probar la plataforma sin compromiso durante 14 días. Incluye conciliación de pagos por SINPE Móvil, emisión de comprobantes electrónicos v4.4, acceso al Punto de Venta (POS) y soporte de nuestro equipo en Costa Rica para configurar tu llave criptográfica.',
+      'Simpify recibe y organiza automáticamente las facturas de sus proveedores para revisarlas y aceptarlas o rechazarlas ante Hacienda sin doble digitación. Además, consolida ventas, cobros, gastos e impuestos en reportes claros listos para respaldar las declaraciones D-104 y D-151.',
   },
   {
-    id: 'conciliacion-sinpe',
+    id: 'cotizaciones-recurrente-rep',
     question:
-      '¿Cómo concilia Simpify los pagos de SINPE Móvil y evita comprobantes falsos?',
+      '¿Incluye cotizaciones, facturación recurrente y Recibo Electrónico de Pago para crédito?',
     answer:
-      'Al vincular tu línea receptora de SINPE Móvil, Simpify valida cada ingreso directamente contra la confirmación bancaria oficial (BAC Credomatic, Banco Nacional, BCR, Promerica y más), bloqueando capturas de pantalla editadas y referencias duplicadas. Además, tus cajeros pueden confirmar cobros en modo consulta sin ver tus saldos bancarios.',
-  },
-  {
-    id: 'contadores-multiempresa',
-    question:
-      '¿Ofrece acceso multi-empresa para contadores y reportes listos para D-104 y D-151?',
-    answer:
-      'Sí. Nuestra suite para contadores permite administrar múltiples cédulas físicas y jurídicas desde un solo panel, descargar paquetes completos de XML/PDF emitidos y recibidos, y exportar reportes contables consolidados listos para preparar las declaraciones D-104 (IVA) y D-151 sin digitación manual.',
+      'Sí. Todo corre en un solo flujo: cotización, factura, cobro o Recibo Electrónico de Pago cuando registra abonos a crédito. También puede programar facturación recurrente para contratos o servicios mensuales sin volver a digitar cada período.',
   },
   {
     id: 'migracion-consecutivos',
     question:
-      '¿Puedo migrar mis consecutivos y catálogo desde otro facturador electrónico?',
+      '¿Cómo funciona la puesta en marcha y la migración desde nuestro facturador actual?',
     answer:
-      'Sí. Al configurar tu cuenta en Simpify podés indicar el último número consecutivo utilizado por sucursal y terminal para continuar la numeración oficial ante Hacienda sin saltos ni rechazos. También podés importar tu catálogo de productos, códigos CABYS y lista de clientes mediante Excel o CSV.',
+      'La implementación incluye puesta en marcha acompañada por nuestro equipo en Costa Rica. Guiamos la configuración ante Hacienda, la continuidad de sus consecutivos por sucursal y la carga de clientes y catálogo para que la transición sea rápida y sin frenar su facturación.',
   },
   {
-    id: 'pos-offline',
+    id: 'soporte-erp',
     question:
-      '¿El Punto de Venta (POS) de Simpify sigue operando si se cae el internet en el local?',
+      '¿Cómo es el soporte técnico y se puede integrar Simpify con nuestro ERP o sistema contable?',
     answer:
-      'Sí. Simpify POS cuenta con modo de contingencia local que permite seguir facturando, registrando ventas y emitiendo tiquetes térmicos de 80mm o 58mm aunque se interrumpa la conexión. Apenas regresa el internet, el sistema sincroniza automáticamente las ventas y transmite los comprobantes pendientes al Ministerio de Hacienda.',
+      'El soporte es directo en Costa Rica por WhatsApp y teléfono con personal local que conoce la plataforma y la normativa de Hacienda, sin bots ni tickets genéricos en el extranjero. Además, Simpify puede integrarse con el ERP o sistema contable que su empresa ya utiliza.',
+  },
+  {
+    id: 'modulos-complementarios',
+    question:
+      '¿El Punto de Venta (POS) y el control de SINPE Móvil son obligatorios o se activan aparte?',
+    answer:
+      'Son módulos complementarios nativos e independientes. Puede iniciar solo con Simpify Facturación y, si su operación lo requiere más adelante, activar Punto de Venta para locales físicos o conciliación de SINPE Móvil sin migrar de sistema ni asumir cobros ocultos.',
   },
 ];

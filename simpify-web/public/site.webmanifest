@@ -1,7 +1,7 @@
 {
-  "name": "Simpify — Facturación Electrónica, SINPE Móvil y POS",
+  "name": "Simpify — Facturación Electrónica para Empresas en Costa Rica",
   "short_name": "Simpify",
-  "description": "Plataforma financiera en Costa Rica para conciliación de SINPE Móvil, Facturación Electrónica Hacienda v4.4 y Punto de Venta POS.",
+  "description": "Facturación electrónica en Costa Rica para empresas y grupos corporativos. Cumplimiento con Hacienda, control de gastos, gestión multi-empresa y reportes.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

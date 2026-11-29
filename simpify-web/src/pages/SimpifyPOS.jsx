@@ -224,7 +224,7 @@ export default function SimpifyPOS({ onAddTransaction }) {
           <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto pr-1">
             {cart.length === 0 ? (
               <p className="text-xs text-slate-400 py-8 text-center">
-                Seleccioná productos del catálogo para iniciar el cobro en caja.
+                Seleccione productos del catálogo para iniciar el cobro en caja.
               </p>
             ) : (
               cart.map((c) => (

@@ -27,10 +27,10 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
   const navItems = [
     { id: 'home', label: 'Inicio' },
-    { id: 'sinpe', label: 'Simpify SINPE' },
     { id: 'facturacion', label: 'Facturación' },
+    { id: 'precios', label: 'Planes' },
     { id: 'pos', label: 'Punto de Venta' },
-    { id: 'precios', label: 'Planes a Medida' },
+    { id: 'sinpe', label: 'Control SINPE' },
   ];
 
   const handleSelect = (id) => {
@@ -94,7 +94,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
             href={APP_REGISTER_URL}
             className="px-5 py-2 rounded-xl border border-slate-300 bg-white hover:border-[#0F172A] text-[#0F172A] font-semibold text-sm transition-all"
           >
-            Prueba gratis
+            Prueba de 14 días
           </a>
         </div>
 
@@ -149,7 +149,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
               href={APP_REGISTER_URL}
               className="w-full text-center px-4 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-semibold"
             >
-              Comenzar prueba gratis
+              Probar 14 días gratis
             </a>
           </div>
         </nav>

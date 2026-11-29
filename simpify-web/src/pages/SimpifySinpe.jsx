@@ -31,8 +31,8 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
       ...tx,
       bank: tx.bank || banks[idx % banks.length],
       authCode: tx.authCode || `9904${8100 + idx * 17}`,
-      channel: tx.channel || (idx % 2 === 0 ? 'SMS Bancario + Webhook' : 'Notificación Push App'),
-      latency: tx.latency || `${140 + ((idx * 23) % 90)} ms`,
+      channel: tx.channel || (idx % 2 === 0 ? 'Confirmación bancaria directa' : 'Notificación bancaria'),
+      verificationTime: tx.verificationTime || 'Confirmación inmediata',
       concept: tx.concept || (idx % 2 === 0 ? 'Pago pedido mostrador' : 'Cancelación factura'),
     };
   });
@@ -88,7 +88,7 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
       authCode: `${Math.floor(10000000 + Math.random() * 90000000)}`,
       date: 'Hace unos segundos',
       status: 'Verificado',
-      latency: '145 ms',
+      verificationTime: 'Confirmación inmediata',
     };
     if (onAddTransaction) onAddTransaction(newTx);
     setInspectedTxId(newId);
@@ -125,7 +125,7 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
     return matchesBank && matchesSearch;
   });
 
-  // Group customers automatically by phone number for RFM CRM
+  // Group customers automatically by phone number
   const customerMap = enrichedTransactions.reduce((acc, tx) => {
     if (!acc[tx.phone]) {
       acc[tx.phone] = {
@@ -185,9 +185,9 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
           {/* Internal Sub-Navigation Tabs */}
           <div className="flex items-center bg-slate-100/90 p-1 rounded-xl">
             {[
-              { id: 'monitor', label: 'Libro Mayor en Vivo' },
-              { id: 'crm', label: `Clientes RFM (${customerList.length})` },
-              { id: 'reglas', label: 'Seguridad & Reglas' },
+              { id: 'monitor', label: 'Movimientos en Vivo' },
+              { id: 'crm', label: `Directorio de Clientes (${customerList.length})` },
+              { id: 'reglas', label: 'Controles de Seguridad' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -253,20 +253,20 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
             {enrichedTransactions.length}
           </p>
           <p className="text-[11px] text-slate-400 mt-1">
-            Tiempo medio de lectura: <span className="font-mono text-slate-600">160 ms</span>
+            Confirmación directa contra notificación bancaria
           </p>
         </div>
 
         <div className="p-5">
           <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
-            <span>Tasa de Recompra (CRM)</span>
+            <span>Clientes Identificados</span>
             <Users className="w-4 h-4 text-slate-400" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-[#0F172A] font-mono tabular-nums mt-1.5">
             {customerList.length} números
           </p>
           <p className="text-[11px] text-slate-400 mt-1">
-            Perfiles creados sin intervención manual
+            Historial agrupado automáticamente por teléfono
           </p>
         </div>
 
@@ -553,8 +553,8 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
                 <span className="text-slate-700 font-medium">{activeTx?.concept}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Latencia de Captura:</span>
-                <span className="font-mono text-emerald-700 font-semibold">{activeTx?.latency}</span>
+                <span className="text-slate-500">Estado de Validación:</span>
+                <span className="font-mono text-emerald-700 font-semibold">{activeTx?.verificationTime}</span>
               </div>
             </div>
 
@@ -586,16 +586,16 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
         </div>
       )}
 
-      {/* VIEW 2: DIRECTORIO RFM DE CLIENTES */}
+      {/* VIEW 2: DIRECTORIO DE CLIENTES */}
       {subView === 'crm' && (
         <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
           <div className="p-6 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-bold text-[#0F172A]">
-                Directorio Automático de Clientes (Segmentación RFM por Teléfono)
+                Directorio Automático de Clientes por Teléfono
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Simpify agrupa cada pago según el número telefónico del comprador sin que tengas que pedirle sus datos.
+                Simpify agrupa cada pago según el número telefónico del comprador sin necesidad de registros manuales.
               </p>
             </div>
           </div>
@@ -608,7 +608,7 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
                   <th className="py-3.5 px-6">Teléfono Asociado</th>
                   <th className="py-3.5 px-6">Banco Frecuente</th>
                   <th className="py-3.5 px-6">Frecuencia</th>
-                  <th className="py-3.5 px-6 text-right">Valor Total (LTV)</th>
+                  <th className="py-3.5 px-6 text-right">Monto Acumulado</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
@@ -662,9 +662,9 @@ export default function SimpifySinpe({ transactions = [], onAddTransaction, onGo
               desc: 'Si un cliente intenta presentar el mismo número de referencia bancaria dos veces en distintas cajas o turnos, el sistema bloquea la segunda orden de inmediato.',
             },
             {
-              title: 'Modo Cajero Ciego (Solo Consulta)',
+              title: 'Modo Cajero (Solo Consulta)',
               status: 'Activo',
-              desc: 'Tus empleados en mostrador pueden verificar si un pago SINPE Móvil de ₡18,500 ya ingresó, sin ver el saldo total de tu cuenta bancaria ni tus movimientos privados.',
+              desc: 'Su equipo de caja puede confirmar si una transferencia SINPE Móvil ya ingresó a la empresa, sin ver saldos bancarios ni movimientos privados.',
             },
           ].map((rule, idx) => (
             <article

@@ -22,10 +22,10 @@ export default function FaqSection() {
             Preguntas Frecuentes
           </p>
           <h2 id="faq-heading" className="text-3xl font-bold text-[#0F172A]">
-            Todo sobre Hacienda v4.4, SINPE Móvil y POS en Costa Rica
+            Consultas clave sobre implementación, soporte y operación empresarial
           </h2>
           <p className="text-sm text-slate-600 mt-3 leading-relaxed">
-            Resolvemos las dudas más comunes de emprendedores, PYMEs y despachos contables antes de activar su cuenta en Simpify.
+            Respuestas directas para gerentes, directores financieros y contadores que evalúan migrar o centralizar su facturación en Costa Rica.
           </p>
         </div>
 
@@ -87,13 +87,13 @@ export default function FaqSection() {
         <div className="mt-12 p-7 sm:p-8 rounded-2xl bg-[#0F172A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981]">
-              Empezá hoy sin compromiso
+              Evaluación sin compromiso
             </p>
             <h3 className="text-xl font-bold text-white">
-              Activá tu prueba gratis de 14 días en Simpify
+              Evalúe Simpify durante 14 días en su operación real
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
-              Conciliación SINPE Móvil, Facturación Electrónica v4.4 y reportes D-104/D-151 listos en minutos.
+              Puesta en marcha acompañada, soporte directo por WhatsApp y teléfono en Costa Rica, y actualizaciones de Hacienda incluidas.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -101,7 +101,7 @@ export default function FaqSection() {
               href={APP_REGISTER_URL}
               className="px-6 py-3 rounded-full bg-[#10B981] hover:bg-emerald-500 text-[#0F172A] font-bold text-sm inline-flex items-center gap-1.5 transition-colors"
             >
-              <span>Prueba gratis</span>
+              <span>Probar 14 días gratis</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a

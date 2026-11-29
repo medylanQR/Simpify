@@ -68,16 +68,7 @@ export default function App() {
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 
       <main className="flex-1">
-        {activeTab === 'home' && (
-          <EcosystemHome setActiveTab={setActiveTab} transactions={transactions} />
-        )}
-        {activeTab === 'sinpe' && (
-          <SimpifySinpe
-            transactions={transactions}
-            onAddTransaction={handleAddTransaction}
-            onGoToInvoice={handleGoToInvoice}
-          />
-        )}
+        {activeTab === 'home' && <EcosystemHome setActiveTab={setActiveTab} />}
         {activeTab === 'facturacion' && (
           <SimpifyFacturacion
             transactions={transactions}
@@ -86,6 +77,13 @@ export default function App() {
         )}
         {activeTab === 'pos' && (
           <SimpifyPOS onAddTransaction={handleAddTransaction} />
+        )}
+        {activeTab === 'sinpe' && (
+          <SimpifySinpe
+            transactions={transactions}
+            onAddTransaction={handleAddTransaction}
+            onGoToInvoice={handleGoToInvoice}
+          />
         )}
         {activeTab === 'precios' && <PricingROI setActiveTab={setActiveTab} />}
       </main>
@@ -97,7 +95,7 @@ export default function App() {
             <SimpifyLogo size={28} />
             <span className="text-white font-extrabold text-lg">Simpify</span>
             <span className="text-xs text-slate-400">
-              — SINPE Móvil, Facturación Electrónica v4.4 y POS en Costa Rica
+              — Facturación electrónica y control administrativo para empresas en Costa Rica
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5 text-xs">
@@ -111,7 +109,7 @@ export default function App() {
               href={APP_REGISTER_URL}
               className="text-[#10B981] hover:text-emerald-300 font-semibold transition-colors"
             >
-              Prueba gratis 14 días
+              Prueba de 14 días
             </a>
             <p className="text-slate-500">
               © 2026 Simpify Costa Rica. Todos los derechos reservados.
