@@ -92,7 +92,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
           </a>
           <a
             href={APP_REGISTER_URL}
-            className="px-5 py-2 rounded-xl border border-slate-300 bg-white hover:border-[#0F172A] text-[#0F172A] font-semibold text-sm transition-all"
+            className="px-5 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm shadow-xs transition-all"
           >
             Prueba de 14 días
           </a>

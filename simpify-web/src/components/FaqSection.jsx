@@ -38,10 +38,10 @@ export default function FaqSection() {
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl border bg-white transition-colors ${
+                className={`rounded-2xl border bg-white transition-all ${
                   isOpen
-                    ? 'border-[#0F172A]/20 shadow-[0_6px_24px_rgb(15,23,42,0.04)]'
-                    : 'border-slate-200/80 hover:border-slate-300'
+                    ? 'border-[#10B981]/60 ring-1 ring-[#10B981]/20 shadow-[0_10px_30px_rgb(15,23,42,0.06)]'
+                    : 'border-slate-200/90 hover:border-slate-300'
                 }`}
               >
                 <h3>
@@ -84,8 +84,12 @@ export default function FaqSection() {
         </div>
 
         {/* Bottom CTA Strip */}
-        <div className="mt-12 p-7 sm:p-8 rounded-2xl bg-[#0F172A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-1.5">
+        <div className="relative overflow-hidden mt-12 p-7 sm:p-9 rounded-2xl bg-[#0F172A] text-white shadow-[0_20px_50px_rgb(15,23,42,0.16)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div
+            className="absolute -right-10 -bottom-14 w-64 h-64 bg-[#10B981]/25 rounded-full blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+          <div className="relative space-y-1.5">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981]">
               Evaluación sin compromiso
             </p>
@@ -96,17 +100,17 @@ export default function FaqSection() {
               Puesta en marcha acompañada, soporte directo por WhatsApp y teléfono en Costa Rica, y actualizaciones de Hacienda incluidas.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="relative flex flex-wrap items-center gap-3 shrink-0">
             <a
               href={APP_REGISTER_URL}
-              className="px-6 py-3 rounded-full bg-[#10B981] hover:bg-emerald-500 text-[#0F172A] font-bold text-sm inline-flex items-center gap-1.5 transition-colors"
+              className="px-6 py-3 rounded-full bg-[#10B981] hover:bg-emerald-400 text-[#0F172A] font-bold text-sm inline-flex items-center gap-1.5 shadow-sm transition-colors"
             >
               <span>Probar 14 días gratis</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
               href={APP_LOGIN_URL}
-              className="px-5 py-3 rounded-full border border-slate-700 hover:border-slate-500 text-slate-200 hover:text-white font-medium text-sm transition-colors"
+              className="px-5 py-3 rounded-full border border-slate-600 hover:border-slate-400 bg-white/5 text-white font-medium text-sm transition-colors"
             >
               Iniciar sesión
             </a>

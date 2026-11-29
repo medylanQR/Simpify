@@ -171,10 +171,10 @@ export default function PricingROI() {
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="text-base font-bold text-[#0F172A]">{mod.name}</h3>
                             <span
-                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
                                 mod.id === 'facturacion'
-                                  ? 'bg-emerald-50 text-emerald-700'
-                                  : 'bg-slate-100 text-slate-600'
+                                  ? 'bg-[#0F172A] text-[#10B981]'
+                                  : 'bg-emerald-50 border border-emerald-200 text-emerald-700'
                               }`}
                             >
                               {mod.badge}
